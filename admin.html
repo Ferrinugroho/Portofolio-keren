@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferri Analytics - Admin</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1120;
+  color: #f8fafc;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 15px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.muted {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.card {
+  background: #172033;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #29364c;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: white;
+}
+
+button {
+  padding: 12px 18px;
+  background: #3b82f6;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.logout {
+  background: #dc3545;
+}
+
+#dashboard {
+  display: none;
+}
+
+#login {
+  max-width: 400px;
+  margin: 100px auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.number {
+  font-size: 30px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.green {
+  color: #4ade80;
+}
+
+.blue {
+  color: #60a5fa;
+}
+
+.orange {
+  color: #fb923c;
+}
+
+.section {
+  margin-top: 25px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #334155;
+  font-size: 13px;
+}
+
+th {
+  color: #94a3b8;
+}
+
+.status {
+  color: #4ade80;
+}
+
+.offline {
+  color: #94a3b8;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+.bar {
+  height: 8px;
+  background: #334155;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 7px;
+}
+
+.fill {
+  height: 100%;
+  background: #3b82f6;
+}
+
+#error {
+  color: #f87171;
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
+
+@media(max-width: 380px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LOGIN -->
+  <div id="login" class="card">
+
+    <h1>Ferri Analytics</h1>
+    <p class="muted">Admin Dashboard</p>
+
+    <form id="loginForm">
+
+      <label>Email Admin</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Email admin"
+        required
+      >
+
+      <label>Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Password admin"
+        required
+      >
+
+      <button type="submit" style="width:100%">
+        Login Dashboard
+      </button>
+
+    </form>
+
+    <p id="error"></p>
+
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+
+    <header>
+      <div>
+        <h1>Ferri Analytics</h1>
+        <p class="muted">Website Visitor Dashboard</p>
+      </div>
+
+      <button class="logout" id="logout">
+        Logout
+      </button>
+    </header>
+
+    <div class="muted">
+      <span class="green">●</span> Firebase Connected
+      <span id="updated"></span>
+    </div>
+
+    <!-- STATISTIK -->
+    <div class="grid">
+
+      <div class="card">
+        <div class="muted">Total Pengunjung</div>
+        <div class="number blue" id="total">0</div>
+      </div>
+
+      <div class="card">
+        <div class="muted">Sedang Online</div>
+        <div class="number green" id="online">0</div>
+      </div>
+
+      <div class="card">
+        <div class="muted">Total Page Views</div>
+        <div class="number orange" id="views">0</div>
+      </div>
+
+      <div class="card">
+        <div class="muted">Pengunjung Offline</div>
+        <div class="number" id="offline">0</div>
+      </div>
+
+    </div>
+
+    <!-- PERANGKAT -->
+    <div class="grid">
+
+      <div class="card">
+        <h3>Perangkat</h3>
+        <div id="devices"></div>
+      </div>
+
+      <div class="card">
+        <h3>Browser</h3>
+        <div id="browsers"></div>
+      </div>
+
+    </div>
+
+    <!-- DAFTAR PENGUNJUNG -->
+    <div class="card section">
+
+      <h3>Pengunjung Terbaru</h3>
+
+      <div class="table-wrap">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Pengunjung</th>
+              <th>Perangkat</th>
+              <th>Browser</th>
+              <th>Halaman</th>
+              <th>Page Views</th>
+              <th>Status</th>
+              <th>Terakhir Aktif</th>
+            </tr>
+          </thead>
+
+          <tbody id="visitorList">
+            <tr>
+              <td colspan="7">Menunggu data...</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module">
+
+import { db, auth } from "./firebase-config.js";
+
+import {
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  ref,
+  onValue
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+// UID ADMIN
+const ADMIN_UID = "nUOAqOxPiPhULK1yxtH3ZcMb4X33";
+
+const loginBox = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const errorBox = document.getElementById("error");
+
+let stopListening = null;
+
+// LOGIN
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+
+  e.preventDefault();
+
+  errorBox.textContent = "Sedang login...";
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+  } catch (error) {
+
+    errorBox.textContent = "Login gagal: " + error.message;
+
+  }
+
+});
+
+// CEK AKUN ADMIN
+onAuthStateChanged(auth, (user) => {
+
+  if (stopListening) {
+    stopListening();
+    stopListening = null;
+  }
+
+  if (!user) {
+
+    dashboard.style.display = "none";
+    loginBox.style.display = "block";
+    return;
+
+  }
+
+  if (user.uid !== ADMIN_UID) {
+
+    errorBox.textContent = "Akun ini bukan admin yang diizinkan.";
+    signOut(auth);
+    return;
+
+  }
+
+  loginBox.style.display = "none";
+  dashboard.style.display = "block";
+
+  loadVisitors();
+
+});
+
+// LOAD DATA
+function loadVisitors() {
+
+  const visitorsRef = ref(db, "visitors");
+
+  stopListening = onValue(
+    visitorsRef,
+
+    (snapshot) => {
+
+      const data = snapshot.val() || {};
+      const visitors = Object.entries(data).map(([uid, value]) => ({
+        uid,
+        ...value
+      }));
+
+      const total = visitors.length;
+
+      const online = visitors.filter(v => v.online === true).length;
+
+      const offline = total - online;
+
+      const views = visitors.reduce(
+        (sum, v) => sum + (Number(v.pageViews) || 0),
+        0
+      );
+
+      document.getElementById("total").textContent = total;
+      document.getElementById("online").textContent = online;
+      document.getElementById("offline").textContent = offline;
+      document.getElementById("views").textContent = views;
+
+      renderStats("devices", visitors, "device");
+      renderStats("browsers", visitors, "browser");
+
+      renderVisitors(visitors);
+
+      document.getElementById("updated").textContent =
+        " · Diperbarui " + new Date().toLocaleTimeString("id-ID");
+
+    },
+
+    (error) => {
+
+      errorBox.textContent = "Gagal membaca database: " + error.message;
+
+    }
+  );
+
+}
+
+// STATISTIK PERANGKAT DAN BROWSER
+function renderStats(elementId, visitors, field) {
+
+  const counts = {};
+
+  visitors.forEach(visitor => {
+
+    const name = visitor[field] || "Unknown";
+
+    counts[name] = (counts[name] || 0) + 1;
+
+  });
+
+  const container = document.getElementById(elementId);
+  container.replaceChildren();
+
+  const entries = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1]);
+
+  if (!entries.length) {
+    container.textContent = "Belum ada data.";
+    return;
+  }
+
+  entries.forEach(([name, count]) => {
+
+    const row = document.createElement("div");
+    row.className = "stat-row";
+
+    const label = document.createElement("span");
+    label.textContent = name + " (" + count + ")";
+
+    const percentage = Math.round(
+      count / visitors.length * 100
+    );
+
+    const value = document.createElement("span");
+    value.textContent = percentage + "%";
+
+    row.append(label, value);
+
+    const bar = document.createElement("div");
+    bar.className = "bar";
+
+    const fill = document.createElement("div");
+    fill.className = "fill";
+    fill.style.width = percentage + "%";
+
+    bar.appendChild(fill);
+    container.append(row, bar);
+
+  });
+
+}
+
+// DAFTAR PENGUNJUNG
+function renderVisitors(visitors) {
+
+  const tbody = document.getElementById("visitorList");
+  tbody.replaceChildren();
+
+  visitors.sort(
+    (a, b) => (Number(b.lastSeen) || 0) - (Number(a.lastSeen) || 0)
+  );
+
+  visitors.forEach((visitor, index) => {
+
+    const tr = document.createElement("tr");
+
+    const values = [
+      "Pengunjung #" + (index + 1),
+      visitor.device || "-",
+      visitor.browser || "-",
+      visitor.currentPage || "-",
+      visitor.pageViews || 0
+    ];
+
+    values.forEach(value => {
+
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+
+    });
+
+    const status = document.createElement("td");
+    status.textContent = visitor.online ? "● Online" : "● Offline";
+    status.className = visitor.online ? "status" : "offline";
+
+    tr.appendChild(status);
+
+    const lastSeen = document.createElement("td");
+    lastSeen.textContent = visitor.lastSeen
+      ? new Date(visitor.lastSeen).toLocaleString("id-ID")
+      : "-";
+
+    tr.appendChild(lastSeen);
+
+    tbody.appendChild(tr);
+
+  });
+
+  if (!visitors.length) {
+
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+
+    td.colSpan = 7;
+    td.textContent = "Belum ada pengunjung.";
+
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+
+  }
+
+}
+
+// LOGOUT
+document.getElementById("logout").addEventListener("click", async () => {
+
+  await signOut(auth);
+
+});
+
+</script>
+
+</body>
+</html>
