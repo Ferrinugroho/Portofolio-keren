@@ -238,3 +238,14 @@ form .btn { margin-top: 20px; }
   .js .hero-main > *, .js .logo, .logo-img::after, .marquee-track { animation: none; }
   * { transition: none !important; }
 }
+
+/* ===== Perbaikan logo agar rapi di HP ===== */
+.logo figcaption { max-width: 180px; line-height: 1.3; text-wrap: balance; }
+
+@media (max-width: 800px) {
+  .logo { top: 74px; gap: 6px; }
+  .logo-img { width: 72px; }
+  .logo figcaption { max-width: 110px; font-size: 0.72rem; font-weight: 600; }
+  .logo.besar { transform: scale(2.2); }
+  .hero { padding-top: 250px; } /* teks beranda mulai di bawah logo, tidak bertabrakan */
+}
