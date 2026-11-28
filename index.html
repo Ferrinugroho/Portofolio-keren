@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Univeristas Muhammadiyah Purworejo – Ferri Nugroho Abdi Yuwono</title>
+ <meta name="description" content="Jasa pembuatan website, bot WhatsApp, game 2D, dan game Roblox. Bot mulai Rp 35.000. Pesan lewat WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+  <!-- Latar 3D (digambar oleh script.js) -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <nav class="pill" aria-label="Menu utama">
+    <a href="#beranda" class="on">Beranda</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#profil">Profil</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <header class="hero" id="beranda">
+    <!-- Logo di pojok kanan: simpan gambarnya sebagai logo.png. Klik untuk memperbesar, klik lagi untuk mengecilkan -->
+    <figure class="logo">
+      <button class="logo-img" type="button" aria-label="Perbesar logo" aria-expanded="false">
+        <img src="logo.png" alt="Logo Nama Logo" onerror="this.remove()">
+      </button>
+      <figcaption>Univeristas Muhammadiyah Purworejo</figcaption>
+    </figure>
+
+    <div class="hero-main">
+      <p class="tag">Welcome!!</p>
+      <h1>Portofolio Sederhana</h1>
+      <p class="sub">Yukk kepoin....</p>
+      <div class="actions">
+        <a class="btn" href="#layanan">Lihat paket</a>
+        <a class="btn btn-ghost" href="#" data-wa="Halo, saya ingin bertanya soal jasa pembuatan bot.">Chat WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Bot non-server Rp 35.000</span><span>Bot cloud 24 jam Rp 75.000</span><span>Pesan lewat WhatsApp</span>
+        <span>Bot non-server Rp 35.000</span><span>Bot cloud 24 jam Rp 75.000</span><span>Pesan lewat WhatsApp</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec" id="layanan">
+      <h2>Pilih paket bot</h2>
+      <div class="plans">
+        <div class="plan">
+          <article class="glass tilt">
+            <h3>Bot non-server</h3>
+            <p class="price">Rp 35.000</p>
+            <p>Bot tanpa server cloud VPS. Bot aktif hanya selama servernya menyala.</p>
+            <ul>
+              <li>Tanpa sewa cloud VPS</li>
+              <li>Aktif hanya saat server hidup</li>
+            </ul>
+            <a class="btn" href="#" data-wa="Halo, saya mau pesan paket Bot non-server (Rp 35.000).">Pesan paket ini</a>
+          </article>
+        </div>
+
+        <div class="plan featured">
+          <article class="glass tilt">
+            <span class="badge">Aktif 24 jam</span>
+            <h3>Bot server cloud</h3>
+            <p class="price">Rp 75.000</p>
+            <p>Bot berjalan di server cloud, aktif 24 jam tanpa perlu menyalakan server sendiri.</p>
+            <ul>
+              <li>Aktif 24 jam di cloud</li>
+              <li>Tidak perlu menyalakan server</li>
+            </ul>
+            <a class="btn" href="#" data-wa="Halo, saya mau pesan paket Bot server cloud 24 jam (Rp 75.000).">Pesan paket ini</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="profil">
+      <h2>Profil</h2>
+      <div class="about-grid">
+        <!-- Fotomu: simpan sebagai foto.jpg -->
+        <div class="about-photo">
+          <img src="foto.jpg" alt="Foto Nama Kamu">
+        </div>
+        <div>
+          <p class="bio">Haii, perkenalkan nama saya Ferri Nugroho Abdi Yuwono, sedang menempuh perguruan tinggi di UNIVERSITAS MUAHMMADIYAH PURWOREJO dengan Prodi Teknologi Informasi, Terima kasih untuk semua hal baik. </p>
+          <dl class="profile">
+            <div><dt>Nama</dt><dd>Ferri Nugroho Abdi Yuwono</dd></div>
+            <div><dt>Domisili</dt><dd>Purworejo, Jawa Tengah</dd></div>
+            <div><dt>Layanan</dt><dd>Masih Pemula namun siap meneria client dengan senang hati</dd></div>
+            <div><dt>Jasa</dt><dd>Pembuatan Web, Bot wa, Game 2d, Game in Roblox</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="kontak">
+      <h2>Cus jika mau bertanya SILAHKAN</h2>
+      <div class="contact">
+        <form class="glass" id="form">
+          <label for="paket">Paket</label>
+          <select id="paket">
+             <option>Mau tanya</option>
+            <option>Bot non-server (Rp 35.000)</option>
+            <option>Bot server cloud 24 jam (Rp 75.000)</option>
+          </select>
+          <label for="nama">Nama kamu</label>
+          <input id="nama" required placeholder="Nama kamu">
+          <label for="pesan">Bot seperti apa yang kamu mau?</label>
+          <textarea id="pesan" rows="4" required placeholder="Ceritakan fungsi bot yang kamu butuhkan"></textarea>
+          <button class="btn" type="submit">Kirim lewat WhatsApp</button>
+        </form>
+
+        <div class="glass find">
+          <h3>Temukan aku</h3>
+          <a href="#" data-wa="Halo, saya ingin bertanya.">WhatsApp</a>
+          <a href="https://www.instagram.com/">Instagram</a>
+          <a href="https://www.tiktok.com/">TikTok</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">© 2026 Ferri Nugroho</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
